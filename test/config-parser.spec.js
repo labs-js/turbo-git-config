@@ -45,6 +45,37 @@ describe('config_parse.js', function() {
         });
     });
 
+    describe('tag prefix and suffix', function() {
+        it('returns the configured delimiters without changing the tags', function() {
+            var config = JSON.parse(JSON.stringify(mockConfig)),
+                parser;
+
+            config.commitConvention.tagPrefix = '(';
+            config.commitConvention.tagSuffix = '): ';
+            parser = require('../lib/config-parser')(config);
+            expect(parser.getTagPrefix()).toBe('(');
+            expect(parser.getTagSuffix()).toBe('): ');
+            expect(parser.getCommitConf()).toEqual(mockConfig.commitConvention.commitDesc);
+        });
+
+        it('reads the Angular suffix with an empty prefix', function() {
+            var parser = require('../lib/config-parser')(require('../lib/configs/angular.json'));
+            expect(parser.getTagPrefix()).toBe('');
+            expect(parser.getTagSuffix()).toBe('(');
+        });
+
+        it('returns empty strings when either setting is absent', function() {
+            var config = JSON.parse(JSON.stringify(mockConfig)),
+                parser;
+
+            delete config.commitConvention.tagPrefix;
+            delete config.commitConvention.tagSuffix;
+            parser = require('../lib/config-parser')(config);
+            expect(parser.getTagPrefix()).toBe('');
+            expect(parser.getTagSuffix()).toBe('');
+        });
+    });
+
     describe('getLogCommand:', function() {
         it('should return a string with a command', function() {
             expect(typeof configParser.getLogCommand()).toBe('string');

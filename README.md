@@ -36,6 +36,8 @@ var utils = require('turbo-git-config').utils
 
 - getTagsFormat
 - getCommitConf
+- `getTagPrefix()` returns `commitConvention.tagPrefix`, or an empty string if omitted.
+- `getTagSuffix()` returns `commitConvention.tagSuffix`, or an empty string if omitted.
 - getProperty
 - getLogCommand
 - getCommitPromptText
